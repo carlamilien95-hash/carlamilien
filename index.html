@@ -2181,7 +2181,7 @@
       <li><a href="#competences" data-section="competences">Compétences</a></li>
       <li><a href="#experience" data-section="experience">Expérience</a></li>
       <li><a href="#projets" data-section="projets">Projets</a></li>
-      <li><a href="#epreuves" data-section="epreuves">Épreuves</a></li>
+      <li><a href="#epreuves" data-section="epreuves">Épreuve E5</a></li>
       <li><a href="#veille" data-section="veille">Veille</a></li>
       <li><a href="#certifications" data-section="certifications">Certifications</a></li>
       <li><a href="#contact" data-section="contact">Contact</a></li>
@@ -2335,11 +2335,11 @@
       </div>
     </section>
 
-    <!-- =================== ÉPREUVES E5 & E6 =================== -->
+    <!-- =================== ÉPREUVE E5 =================== -->
     <section id="epreuves">
-      <p class="section-label reveal">// épreuves e5 & e6</p>
-      <h2 class="section-title reveal reveal-delay-1">Épreuves <span>E5 & E6</span></h2>
-      <p class="section-subtitle reveal reveal-delay-1">Tableau de synthèse des réalisations professionnelles et fiches de situations</p>
+      <p class="section-label reveal">// épreuve e5</p>
+      <h2 class="section-title reveal reveal-delay-1">Épreuve <span>E5</span></h2>
+      <p class="section-subtitle reveal reveal-delay-1">Tableau de synthèse des réalisations professionnelles</p>
       <div class="divider reveal reveal-delay-2"></div>
 
       <!-- E5 -->
@@ -2380,16 +2380,6 @@
           </table>
         </div>
         <p class="syn-note">Astuce oral E5 : cliquez sur un repère ✓ ou sur « Voir fiche » pour afficher les détails et naviguer entre les réalisations.</p>
-      </div>
-
-      <!-- E6 -->
-      <div class="epreuve-block reveal">
-        <div class="epreuve-block-head">
-          <h3 class="epreuve-block-title">Épreuve E6 — <span>Fiches de Situation (Pratiques)</span></h3>
-        </div>
-        <div class="e6-grid" id="e6Grid">
-          <!-- Généré par JS -->
-        </div>
       </div>
     </section>
 
@@ -2732,36 +2722,6 @@
     ];
 
     /* =============================================
-       DATA — FICHES E6 (PRATIQUES)
-    ============================================= */
-    const E6_FICHES = [
-      {
-        badge: 'Fiche de situation 1 · Réseau',
-        icon: '🔀',
-        title: 'Segmentation VLAN & Routage Inter-VLAN',
-        desc: 'Conception et mise en œuvre d\'une architecture réseau segmentée sous Cisco IOS (VLAN, Trunk 802.1Q, Router-on-a-Stick) avec plan d\'adressage et tests de connectivité.',
-        blocs: ['B1 Gérer le patrimoine', 'B4 Travailler en mode projet', 'B5 Mettre à disposition un service'],
-        contexte: 'Une organisation souhaite isoler les flux de ses différents services (Administration, Utilisateurs, Serveurs) pour améliorer la sécurité et limiter les domaines de diffusion.',
-        problematique: 'Comment segmenter le réseau local tout en permettant des échanges maîtrisés entre les VLANs et en maintenant l\'attribution automatique d\'adresses IP ?',
-        environnement: ['Cisco Packet Tracer', 'Switch Catalyst 2960', 'Routeur Cisco 2911', '802.1Q / Sub-interfaces', 'DHCP'],
-        realisation: 'Création des VLANs sur le switch, configuration des ports Access et Trunk, mise en place des sous-interfaces encapsulées dot1Q sur le routeur et vérification des tables de routage.',
-        validation: 'Tests ping intra-VLAN et inter-VLAN réussis, vérification via show vlan brief et show ip route, rédaction du dossier technique.'
-      },
-      {
-        badge: 'Fiche de situation 2 · Système',
-        icon: '🖥',
-        title: 'Déploiement Windows Server : AD, DNS, DHCP & GPO',
-        desc: 'Installation d\'un contrôleur de domaine Active Directory sous Windows Server, configuration des services DNS/DHCP et sécurisation des postes via stratégies de groupe (GPO).',
-        blocs: ['B1 Gérer le patrimoine', 'B2 Répondre aux incidents', 'B5 Mettre à disposition un service'],
-        contexte: 'Besoin de centraliser l\'authentification des utilisateurs, d\'automatiser la configuration réseau des postes clients et d\'appliquer des règles de sécurité homogènes.',
-        problematique: 'Comment administrer efficacement un parc de postes Windows et sécuriser les accès utilisateurs depuis un serveur centralisé ?',
-        environnement: ['Windows Server', 'Active Directory DS', 'DNS', 'DHCP', 'GPO', 'Client Windows 10/11'],
-        realisation: 'Promotion du serveur en contrôleur de domaine, création des Unités d\'Organisation et groupes, configuration des étendues DHCP et zones DNS, jonction des clients et application de GPO.',
-        validation: 'Vérification de l\'attribution DHCP, résolution DNS via nslookup, connexion des comptes du domaine et contrôle d\'application via gpresult /r.'
-      }
-    ];
-
-    /* =============================================
        DATA — VEILLE (TECH & JURIDIQUE)
     ============================================= */
     const VEILLE = [
@@ -3017,22 +2977,6 @@
       renderSynthese(cat);
     }
 
-    function renderE6() {
-      const grid = document.getElementById('e6Grid');
-      E6_FICHES.forEach((f, i) => {
-        const card = document.createElement('div');
-        card.className = `e6-card reveal reveal-delay-${i + 1}`;
-        card.innerHTML = `
-      <span class="e6-badge">${f.badge}</span>
-      <div class="e6-title">${f.icon} ${f.title}</div>
-      <div class="e6-desc">${f.desc}</div>
-      <div class="project-e5-row">${f.blocs.map(b => `<span class="project-e5-badge">${b}</span>`).join('')}</div>
-      <button class="btn" onclick="openE6Modal(${i})">Consulter la fiche E6 →</button>
-    `;
-        grid.appendChild(card);
-      });
-    }
-
     /* =============================================
        RENDER VEILLE & CERTIFICATIONS
     ============================================= */
@@ -3097,7 +3041,7 @@
     }
 
     /* =============================================
-       MODAL (PROJETS & FICHES E6)
+       MODAL (PROJETS)
     ============================================= */
     let currentModalType = null;
     let currentModalIdx = 0;
@@ -3106,9 +3050,6 @@
       if (currentModalType === 'project') {
         const next = (currentModalIdx + dir + PROJECTS.length) % PROJECTS.length;
         openModal(next);
-      } else if (currentModalType === 'e6') {
-        const next = (currentModalIdx + dir + E6_FICHES.length) % E6_FICHES.length;
-        openE6Modal(next);
       }
     }
 
@@ -3138,32 +3079,6 @@
       document.body.style.overflow = 'hidden';
     }
 
-    function openE6Modal(idx) {
-      currentModalType = 'e6';
-      currentModalIdx = idx;
-      document.getElementById('modalNav').style.display = 'flex';
-      const f = E6_FICHES[idx];
-      document.getElementById('modalTitle').textContent = `${idx + 1}/${E6_FICHES.length} · ${f.badge}`;
-      document.getElementById('modalBody').innerHTML = `
-    <div class="modal-thumb">${f.icon}</div>
-    <div class="modal-section-title">Intitulé de la situation</div>
-    <div class="modal-text" style="color:var(--silver);font-weight:600;">${f.title}</div>
-    <div class="modal-section-title">Contexte</div>
-    <div class="modal-text">${f.contexte}</div>
-    <div class="modal-section-title">Problématique</div>
-    <div class="modal-text">${f.problematique}</div>
-    <div class="modal-section-title">Environnement technologique</div>
-    <div class="modal-tech">${f.environnement.map(t => `<span>${t}</span>`).join('')}</div>
-    <div class="modal-section-title">Réalisation technique</div>
-    <div class="modal-text">${f.realisation}</div>
-    <div class="modal-section-title">Validation & Productions</div>
-    <div class="modal-text">${f.validation}</div>
-    <div class="modal-section-title">Compétences E5 mobilisées</div>
-    <div class="modal-tech">${f.blocs.map(b => `<span>${b}</span>`).join('')}</div>
-  `;
-      document.getElementById('modalOverlay').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
     function closeModal() {
       document.getElementById('modalOverlay').classList.remove('open');
       document.body.style.overflow = '';
@@ -3433,7 +3348,6 @@
       renderExperiences();
       renderProjects();
       renderSynthese();
-      renderE6();
       renderVeille();
       renderCertifications();
       setTimeout(observeReveal, 100);
